@@ -1,6 +1,6 @@
 # JavaFlash
 
-JavaFlash is a JavaFX desktop application for creating, practicing, and assessing Java flashcards. It provides a student workspace for managing sets and taking tests, plus a teacher-style report viewer that opens exported student results.
+JavaFlash is an application for creating, sharing, and using  flashcards to learn coding principles. The main language used for this demonstration is Java, but any language can apply. It provides both a student workspace for managing sets and taking randomised tests, and a teacher-style report viewer that opens the students exported results.
 
 <p align="center">
   <img src="JavaLogo.png" alt="JavaFlash logo" width="120">
@@ -83,16 +83,16 @@ The window title is **JavaFlash**. The application starts at `splash_menu.fxml` 
 
 ## Technology Stack
 
-| Component       | Technology                              |
-| --------------- | --------------------------------------- |
-| Language        | Java                                    |
-| Desktop UI      | JavaFX / FXML                           |
-| Styling         | CSS                                     |
-| Database        | MySQL                                   |
-| JDBC            | MySQL Connector/J                       |
-| JSON            | Google Gson                             |
-| Java formatting | Google Java Format                      |
-| IDE             | Visual Studio Code with Java extensions |
+Language: Java, JRE 25.0.4.1
+UI: JavaFX / FXML
+Style: CSS
+Database: MySQL
+IDE: Visual Studio Code 1.148.0
+Referenced Libraries:
+- google-java-format-2.0.0-all-deps
+- gson-2.10.1
+- javafx-sdk-27.0.1.1
+- mysql-connector-j-9.5.0
 
 ## Project Structure
 
@@ -101,7 +101,7 @@ The window title is **JavaFlash**. The application starts at `splash_menu.fxml` 
 ├── Main.java                       # JavaFX application entry point
 ├── SceneNavigator.java             # Shared FXML scene navigation
 ├── UserSession.java                # In-memory logged-in student state
-├── DataManager.java                # MySQL CRUD and JSON import/export
+├── DataManager.java                # MySQL CRUD operations, JSON import/export
 ├── Flashcard.java                  # Flashcard data model
 ├── FlashcardSet.java               # Study-set data model
 ├── TestResult.java                 # Test report data model
@@ -113,10 +113,9 @@ The window title is **JavaFlash**. The application starts at `splash_menu.fxml` 
 ├── TestSessionController.java      # Test-taking and report export
 ├── TeacherViewerController.java    # Report loading and display
 ├── SplashController.java           # Student/teacher mode selection
-├── *.fxml                          # JavaFX user-interface layouts
 ├── app.css                         # Shared application styles
-├── JavaLogo.png                    # Application logo
-├── .env                            # Local database credentials (not committed)
+├── JavaLogo.png                    # App logo
+├── .env                            # Database credentials (not committed)
 └── .vscode/
     ├── launch.json                 # VS Code Java launch configuration
     └── settings.json               # Java project library configuration
@@ -165,30 +164,6 @@ flashcards_setup.sql
 | `set_id`       | Integer | Study-set foreign key |
 | `flashcard_id` | Integer | Flashcard foreign key |
 
-For example, a minimal schema can be created as:
-
-```sql
-CREATE TABLE tblFlashcard (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    question VARCHAR(255) NOT NULL,
-    answer VARCHAR(255) NOT NULL,
-    code_snippet TEXT
-);
-
-CREATE TABLE tblStudySets (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    set_name VARCHAR(255) NOT NULL
-);
-
-CREATE TABLE tblSetContents (
-    set_id INT NOT NULL,
-    flashcard_id INT NOT NULL,
-    PRIMARY KEY (set_id, flashcard_id)
-);
-```
-
-The sample statement should be adjusted for your MySQL version and foreign-key strategy. Existing database objects must provide the exact column names used by `DataManager.java`.
 
 ## Environment Configuration
 
@@ -206,13 +181,11 @@ DB_PASSWORD=your_mysql_password
 - `DB_USER`: database username
 - `DB_PASSWORD`: database password
 
-Do not commit `.env`. The repository `.gitignore` excludes `.env` and `.env.*` while permitting a future `.env.example`.
-
 The application reads `.env` relative to the process working directory, not necessarily relative to `Main.java`. Run the application from the project directory or ensure the working directory contains `.env`.
 
 ## Running the Application
 
-There is no Maven or Gradle build file in the repository. JavaFlash can currently be run from VS Code or directly with Java after compiling it and supplying all required JARs.
+There is no Maven/Gradle build file. JavaFlash can currently be run from VS Code or directly with Java after compiling it and supplying all required JARs.
 
 ### Recommended: VS Code
 
@@ -226,47 +199,11 @@ There is no Maven or Gradle build file in the repository. JavaFlash can currentl
 
 The launch configuration includes the JavaFX controls and FXML modules and may need to be adjusted for a different JavaFX SDK or operating system.
 
-### Command-line compilation
-
-From the project directory, use a command similar to:
-
-```bash
-javac \
-  --module-path /path/to/javafx/lib \
-  --add-modules javafx.controls,javafx.fxml \
-  -cp "/path/to/gson.jar:/path/to/mysql-connector.jar:/path/to/google-java-format.jar" \
-  *.java
-```
-
-Then run:
-
-```bash
-java \
-  --module-path /path/to/javafx/lib \
-  --add-modules javafx.controls,javafx.fxml \
-  -cp ".:/path/to/gson.jar:/path/to/mysql-connector.jar:/path/to/google-java-format.jar" \
-  Main
-```
-
-On Windows, separate classpath entries with `;` instead of `:`. JavaFX native libraries must match the operating system and architecture of the JDK.
-
 ## Using JavaFlash
 
 ### Student login
 
-Enter a first name and last name. Names may contain letters, spaces, hyphens, and apostrophes. The login does not currently verify credentials against MySQL; it initializes an in-memory student session.
-
-### Dashboard
-
-The dashboard shows:
-
-- Welcome name
-- Number of study sets for the current student
-- Total cards across those sets
-- Quick Start
-- Practice / flashcard studio
-- Custom test setup
-- Logout
+Enter a first name and last name. The login does not currently verify credentials against MySQL; it initialises a saved student session.
 
 ### Study sets and cards
 
@@ -274,20 +211,20 @@ The dashboard shows:
 2. Select the set from the left-hand list.
 3. Enter a question and answer.
 4. Optionally enter a Java code snippet.
-5. Use **Add Card** to save it.
-6. Use **Load Current** to edit the displayed card, then **Save Edit**.
+5. Use Add Card to save it.
+6. Use Load Current to edit the displayed card, then **Save Edit**.
 7. Use previous and next controls to navigate the set.
-8. Use **Flip Card** to reveal or hide the answer.
+8. Use Flip Card to reveal or hide the answer.
 
 Deleting a set removes the set, its set-card links, and the cards it contains. Deleting a card removes it from set links and from the flashcard table.
 
 ### Tests
 
-- **Quick Start** retrieves 10 random cards.
-- **Configure Test** retrieves cards from each selected set, combines them, and shuffles them.
+- Quick Start retrieves 10 random cards.
+- Configure Test retrieves cards from each selected set, combines them, and shuffles them.
 - Enter a positive question limit to use only part of the shuffled deck; leave it empty to use all cards.
 - Flip a card to reveal the answer.
-- Choose **I Knew It** or **Needs Practice** to record the result.
+- Choose I Knew It or Needs Practice to record the result.
 - At completion, save the report as a `.fcard` JSON file or return to the dashboard.
 
 ### Teacher report viewer
@@ -337,7 +274,7 @@ A test report has this shape:
 }
 ```
 
-These files are ordinary JSON and can be inspected or shared, but are not encrypted. The `.fcard` extension is an application convention rather than a binary file format.
+These files are ordinary JSON that can be edited and are not encrypted. The `.fcard` extension is an application convention rather than a binary file format.
 
 ## Data Model
 
@@ -358,8 +295,6 @@ TestResult
         └── id, question, status
 ```
 
-JDBC operations use prepared statements and transactions for multi-table set and flashcard deletion and set creation. JSON import and export is handled by Google Gson.
-
 ## Architecture
 
 - `Main.java` initializes JavaFX and loads the splash screen.
@@ -370,18 +305,16 @@ JDBC operations use prepared statements and transactions for multi-table set and
 - `UserSession` is a singleton that preserves the current student across scene changes.
 - `TestResult` and `QuestionResult` describe exported test outcomes.
 
-This is a small MVC-style desktop application: FXML provides the view, Java controllers act as application coordinators, and model classes plus `DataManager` represent and persist application data.
-
 ## Configuration Notes
 
 Before launching:
 
 - Copy and configure `.env`.
-- Create or verify the three MySQL tables.
+- Initialise the three MySQL tables.
 - Verify the JDBC URL database name.
 - Configure JavaFX and Java library paths in `.vscode/settings.json`.
-- Update `vmArgs` in `.vscode/launch.json` if JavaFX is installed elsewhere.
-- Run from a working directory that contains `.env`.
+- Update `.vscode/launch.json` if JavaFX is installed elsewhere.
+- Run from from a directory that contains `.env`.
 
 Prepared statements are used for SQL parameters. Database and file I/O errors are logged to the console or displayed as alerts where the UI has a corresponding handler.
 
@@ -443,16 +376,15 @@ When changing database columns:
 
 ## Current Limitations
 
-- Student login uses name entry and a fixed user ID (`1`); it is not a credential-based authentication system.
-- There is no migration or schema creation script in the repository.
+- Student login uses name entry is not a credential-based authentication system.
 - There is no Maven or Gradle build descriptor.
 - The VS Code configuration contains machine-specific absolute library paths.
 - Database usernames, passwords, and schema names must be configured manually.
 - Set and report `.fcard` files share the same extension but use different JSON structures.
 - Card question and answer fields are limited to fewer than 200 characters in the editor, with the database schema also requiring compatible column lengths.
-- Test reports remain local JSON files; they are not stored in MySQL.
-- Deleting a set deletes its cards. Cards are treated as belonging to the set rather than as reusable independent library cards.
+- Code formatter can be buggy.
 
 ## License
 
+This README was written with the help of GitHub Copilot.
 No license is currently specified for this project. All rights remain with the repository owner unless a license is added.
