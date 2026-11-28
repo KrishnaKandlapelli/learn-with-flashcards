@@ -1,0 +1,98 @@
+/*Global*/
+.root-background {
+    -fx-background-color: linear-gradient(to top, #111827, #222222);
+    -fx-font-family: "Verdana", "Segoe UI", sans-serif;
+}
+
+
+
+/* Fix for letter cut-off on Mac */
+.label {
+    -fx-padding: 2px 5px 2px 5px;
+    -fx-scale-x: 1.02;
+}
+
+/* Text*/
+.app-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 36px;
+    -fx-font-weight: 700;
+    -fx-padding: 5px;
+}
+
+.welcome-text {
+    -fx-font-family: "Verdana";
+    -fx-font-weight: bold;
+    -fx-padding: 5px;
+}
+
+.subtitle {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER;
+    /* Aligns text within the label box */
+}
+
+.mode-label {
+    -fx-text-fill: #a5b4fc;
+    -fx-font-size: 13px;
+}
+
+/* Button/panes */
+.splash-button {
+    -fx-background-color: #4f46e5;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 10 24 10 24;
+    -fx-background-radius: 999px;
+    -fx-cursor: crosshair;
+}
+
+.splash-button:hover {
+    -fx-background-color: #1013c4;
+}
+
+
+
+.side_background {
+    -fx-background-color: #1e2757;
+    -fx-border-style: solid;
+    -fx-border-color: #b7bfea;
+}
+
+
+/* Utility Classes */
+.back-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: black;
+    -fx-border-color: black;
+    -fx-border-radius: 3;
+    -fx-cursor: crosshair;
+
+}
+
+.back-button-white {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-border-color: white;
+    -fx-border-radius: 3;
+    -fx-cursor: crosshair;
+}
+
+.danger-button {
+    -fx-text-fill: red;
+    -fx-font-weight: bold;
+}
+
+.card-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 10, 0, 0, 4);
+}
+
+.text-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3b82f6;
+    -fx-cursor: hand;
+}

@@ -1,0 +1,25 @@
+{
+  "java.project.explorer.showNonJavaResources": true,
+  "java.project.referencedLibraries": {
+    "include": [
+      "../JavaFlash_Libraries/**/*.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/gson-2.10.1.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/javafx-swt.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/javafx.base.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/javafx.controls.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/javafx.fxml.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/javafx.graphics.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/javafx.media.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/javafx.swing.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/javafx.web.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/jdk.jsobject.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/jfx.incubator.input.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/javafx-sdk-27.0.1.1/lib/jfx.incubator.richtext.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/mysql-connector-j-9.5.0/mysql-connector-j-9.5.0.jar",
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/google-java-format-2.0.0-all-deps.jar"
+    ],
+    "exclude": [
+      "/Users/krishakandlapelli/Documents/Projects/JavaFlash/JavaFlash_Libraries/google-java-format-1.22.0-all-deps.jar"
+    ]
+  }
+}

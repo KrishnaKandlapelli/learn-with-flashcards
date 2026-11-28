@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<SplitPane dividerPositions="0.25" prefHeight="600.0" prefWidth="900.0"
+    xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="FlashcardEditorController">
+
+    <items>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <Button text="← Back" onAction="#handleBackToDashboard"
+                styleClass="back-button" />
+
+            <Label text="My Sets">
+                <font>
+                    <Font name="System Bold" size="18.0" />
+                </font>
+            </Label>
+
+
+            <ListView fx:id="setsListView" VBox.vgrow="ALWAYS" />
+
+            <HBox spacing="5.0">
+                <TextField fx:id="newSetNameField" promptText="New Set Name" HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleCreateSet" text="+" />
+                <Button onAction="#handleDeleteSet" text="-"
+                styleClass="danger-button" />
+
+            </HBox>
+            
+            <HBox spacing="5.0" alignment="CENTER">
+                 <Button text="Export Set" onAction="#handleExportSet" style="-fx-font-size: 10px;" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                 <Button text="Import Set" onAction="#handleImportSet" style="-fx-font-size: 10px;" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+
+        <BorderPane>
+            <center>
+                <StackPane fx:id="cardContainer"
+                    style="-fx-background-color: #f0f4f8; -fx-background-radius: 20;">
+                    <BorderPane.margin>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </BorderPane.margin>
+
+                    <VBox alignment="CENTER" maxWidth="600" maxHeight="400" spacing="15"
+                        styleClass="card-panel">
+                        <padding>
+                            <Insets bottom="30" left="30" right="30" top="30" />
+                        </padding>
+
+                        <Label text="QUESTION" textFill="#888888" />
+
+                        <Label fx:id="questionLabel" text="Select a set to start" wrapText="true"
+                            textAlignment="CENTER">
+                            <font>
+                                <Font size="20.0" />
+                            </font>
+                        </Label>
+
+                        <VBox fx:id="codeBox" alignment="CENTER_LEFT"
+                            style="-fx-background-color: #2d2d2d; -fx-background-radius: 5; -fx-padding: 10;">
+                            <children>
+                                <Label fx:id="codeLabel" text="public void example() {}"
+                                    textFill="#76e06a" wrapText="true">
+                                    <font>
+                                        <Font name="Courier New Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <Label fx:id="answerLabel" text="Answer will appear here" visible="false"
+                            wrapText="true" textAlignment="CENTER" style="-fx-text-fill: #2ecc71;">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                    </VBox>
+                </StackPane>
+            </center>
+
+            <bottom>
+                <VBox spacing="15" alignment="CENTER">
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="10" />
+                    </padding>
+
+                    <HBox alignment="CENTER" spacing="20">
+                        <Button text="← Prev" onAction="#handlePrevCard" prefWidth="100" />
+                        <Button text="Flip Card" onAction="#handleFlipCard"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;"
+                            prefWidth="120" />
+                        <Button text="Next →" onAction="#handleNextCard" prefWidth="100" />
+                    </HBox>
+
+                    <HBox style="-fx-border-color: #ddd; -fx-border-width: 1 0 0 0;" />
+
+                    <VBox spacing="10">
+                        <HBox spacing="10">
+                            <TextField fx:id="newQuestionField" promptText="Question"
+                                HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="newAnswerField" promptText="Answer"
+                                HBox.hgrow="ALWAYS" />
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <TextField fx:id="newCodeField"
+                                promptText="Paste Code Snippet (Optional)" HBox.hgrow="ALWAYS" />
+
+                            <Button text="Add Card" onAction="#handleAddCard" prefWidth="90"
+                                style="-fx-base: #e0f7fa;" />
+                            <Button text="Save Edit" onAction="#handleSaveEdits" prefWidth="90"
+                                style="-fx-base: #f0cb5cf8;" />
+                        </HBox>
+                        
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="Load Current" onAction="#handleLoadForEdit" prefWidth="120" style="-fx-font-size: 10px;"/>
+                            <Button text="Delete" onAction="#handleDeleteCard"
+                                styleClass="danger-button" prefWidth="80" />
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+            </bottom>
+        </BorderPane>
+    </items>
+</SplitPane>

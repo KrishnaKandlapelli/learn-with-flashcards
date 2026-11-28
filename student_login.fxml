@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #f8f9fa;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="StudentLoginController">
+   
+   <top>
+      <HBox alignment="CENTER_LEFT" BorderPane.alignment="CENTER_LEFT">
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+         <children>
+            <Button text="← Back" onAction="#handleBack" style="-fx-background-color: transparent; -fx-text-fill: black; -fx-border-color: black; -fx-border-radius: 3;"/>
+         </children>
+      </HBox>
+   </top>
+
+   <center>
+      <VBox alignment="CENTER" maxWidth="300" spacing="20" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Welcome, Student!" textFill="#2c3e50">
+               <font>
+                  <Font name="System Bold" size="28.0" />
+               </font>
+            </Label>
+            <Label text="Please enter your name to continue." textFill="#7f8c8d" />
+            
+            <VBox spacing="15">
+               <children>
+                  <TextField fx:id="firstNameField" promptText="First Name" style="-fx-padding: 10;" />
+                  <TextField fx:id="lastNameField" promptText="Last Name" style="-fx-padding: 10;" />
+                  <Button defaultButton="true" maxWidth="Infinity" onAction="#handleLogin" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 10; -fx-font-weight: bold;" text="Enter Dashboard" />
+               </children>
+            </VBox>
+            
+            <Label fx:id="errorLabel" textFill="red" visible="false" />
+         </children>
+      </VBox>
+   </center>
+
+</BorderPane>
