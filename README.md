@@ -83,16 +83,16 @@ The window title is **JavaFlash**. The application starts at `splash_menu.fxml` 
 
 ## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Language | Java |
-| Desktop UI | JavaFX / FXML |
-| Styling | CSS |
-| Database | MySQL |
-| JDBC | MySQL Connector/J |
-| JSON | Google Gson |
-| Java formatting | Google Java Format |
-| IDE | Visual Studio Code with Java extensions |
+| Component       | Technology                              |
+| --------------- | --------------------------------------- |
+| Language        | Java                                    |
+| Desktop UI      | JavaFX / FXML                           |
+| Styling         | CSS                                     |
+| Database        | MySQL                                   |
+| JDBC            | MySQL Connector/J                       |
+| JSON            | Google Gson                             |
+| Java formatting | Google Java Format                      |
+| IDE             | Visual Studio Code with Java extensions |
 
 ## Project Structure
 
@@ -138,30 +138,31 @@ The repository is configured for JavaFX 27.0.1.1 in `.vscode/settings.json`. Jav
 
 ## Database Setup
 
-JavaFlash expects the following relational tables.
+JavaFlash expects the following relational tables. This can be imported using the following SQL script:
+flashcards_setup.sql
 
 ### `tblFlashcard`
 
-| Column | Type | Purpose |
-|---|---|---|
-| `id` | Integer / primary key | Flashcard identifier |
-| `question` | Text / varchar | Question text |
-| `answer` | Text / varchar | Answer text |
-| `code_snippet` | Text / varchar | Optional Java source |
+| Column         | Type                  | Purpose              |
+| -------------- | --------------------- | -------------------- |
+| `id`           | Integer / primary key | Flashcard identifier |
+| `question`     | Text / varchar        | Question text        |
+| `answer`       | Text / varchar        | Answer text          |
+| `code_snippet` | Text / varchar        | Optional Java source |
 
 ### `tblStudySets`
 
-| Column | Type | Purpose |
-|---|---|---|
-| `id` | Integer / primary key | Study-set identifier |
-| `user_id` | Integer | Owner identifier |
-| `set_name` | Varchar | Display name |
+| Column     | Type                  | Purpose              |
+| ---------- | --------------------- | -------------------- |
+| `id`       | Integer / primary key | Study-set identifier |
+| `user_id`  | Integer               | Owner identifier     |
+| `set_name` | Varchar               | Display name         |
 
 ### `tblSetContents`
 
-| Column | Type | Purpose |
-|---|---|---|
-| `set_id` | Integer | Study-set foreign key |
+| Column         | Type    | Purpose               |
+| -------------- | ------- | --------------------- |
+| `set_id`       | Integer | Study-set foreign key |
 | `flashcard_id` | Integer | Flashcard foreign key |
 
 For example, a minimal schema can be created as:
